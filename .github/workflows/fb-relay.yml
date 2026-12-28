@@ -1,0 +1,32 @@
+name: fb-relay
+on:
+  push:
+    branches:
+      - relay
+permissions:
+  contents: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: relay
+      - name: Apply patch
+        env:
+          UPSTREAM_URL: https://github.com/OpenHikmah/openhikmah-web.git
+          BASE_BRANCH: main
+          HEAD_BRANCH: fix/issue-923
+          PATCH_URL: https://dpaste.org/qiVJ4/raw
+          COMMIT_TITLE: "fix(search): strip Adh- prefix in surah name matching"
+        run: |
+          git config user.name "Jacob Hodgkins"
+          git config user.email "jacobhodgkins25@gmail.com"
+          curl -fsSL "$PATCH_URL" -o /tmp/fb.patch
+          git fetch "$UPSTREAM_URL" "$BASE_BRANCH"
+          git checkout -B "$BASE_BRANCH" FETCH_HEAD
+          git apply /tmp/fb.patch
+          git add -A
+          git commit -m "$COMMIT_TITLE"
+          git push origin "HEAD:refs/heads/$HEAD_BRANCH"
