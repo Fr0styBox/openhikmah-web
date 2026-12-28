@@ -18,7 +18,7 @@ jobs:
           UPSTREAM_URL: https://github.com/OpenHikmah/openhikmah-web.git
           BASE_BRANCH: main
           HEAD_BRANCH: fix/issue-923
-          PATCH_URL: https://dpaste.org/qiVJ4/raw
+          PATCH_URL: https://dpaste.org/A0QWz/raw
           COMMIT_TITLE: "fix(search): strip Adh- prefix in surah name matching"
         run: |
           git config user.name "Jacob Hodgkins"
@@ -29,4 +29,4 @@ jobs:
           git apply /tmp/fb.patch
           git add -A
           git commit -m "$COMMIT_TITLE"
-          git push origin "HEAD:refs/heads/$HEAD_BRANCH"
+          git push --force origin "HEAD:refs/heads/$HEAD_BRANCH"
